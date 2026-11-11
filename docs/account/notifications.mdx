@@ -33,7 +33,7 @@ When there is nothing new, the page says *You don't have any new notifications!*
 | Email subject | Sent to | When |
 | --- | --- | --- |
 | *Your Cloider account will be suspended in about 7 days* | The account Owner | 7 days before the account's funds run out at the current usage, and again 1 day before (*in about 1 day*), with the date |
-| *Your Cloider account will be suspended on &lt;date&gt;* | The account Owner | When a credit expiring on that date would leave the account without funds |
+| *Your Cloider account will be suspended in 7 days, on &lt;date&gt;* (then *tomorrow, on &lt;date&gt;*) | The account Owner | 7 days and 1 day before a credit's expiry would leave the account without funds |
 | *Your Cloider account is suspended* | The account Owner | When the funds run out and the account is suspended. It gives the earliest date its resources can be removed |
 | *Your Cloider resources will be removed on &lt;date&gt;* | The account Owner | Twice while the account is suspended, before its resources are removed |
 | *Your Cloider resources were removed* | The account Owner | After a suspended account's resources are removed. The account and its balance are kept |
@@ -63,7 +63,7 @@ Replies from the support team are emailed to the account's own address, the Owne
 <FAQ items={[
   {q: 'Where are notifications in the Cloider dashboard?', a: 'Click the bell icon in the top bar. It opens the Notifications page and shows a count when there is something new.'},
   {q: 'Which emails does Cloider send?', a: 'Warnings before the account\'s funds run out, the suspension, removal and reactivation notices, the monthly invoice, member invitations, and replies from the support team.'},
-  {q: 'When does Cloider warn me that my balance is low?', a: 'By email to the account Owner 7 days and 1 day before the funds run out at the current usage, and when a credit\'s expiry would leave the account without funds. The dashboard shows a banner too.'},
+  {q: 'When does Cloider warn me that my balance is low?', a: 'By email to the account Owner 7 days and 1 day before the account would be suspended, whether the funds run out at the current usage or a credit\'s expiry leaves the account without funds. The dashboard shows a banner too.'},
   {q: 'Who receives support reply emails?', a: 'The account\'s own email address, which is the Owner\'s, even if a member opened the request. Every member can read the conversation on the Support page.'},
   {q: 'Can I change the email address Cloider sends to?', a: 'No. The account\'s email address is the one its Owner signs in with through Google or GitHub.'}
 ]} />

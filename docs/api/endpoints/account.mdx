@@ -440,7 +440,7 @@ The summary is the part of the wallet every member may see. [`GET /whoami`](#get
 | `suspended_at` | When the account was suspended, or `null` |
 | `removal_at` | While the account is suspended, when its resources are removed unless funds are added, or `null` |
 | `suspends_at` | When the `alert`'s suspension happens: the expiring credit's expiry date, or the estimate at the current usage. `null` without an alert |
-| `alert` | What the dashboard's banner warns about: `low_balance` (the funds run out within 7 days at the current usage), `credit_expiring` (a credit's expiry would leave the account without funds), `suspended`, or `null` |
+| `alert` | What the dashboard's banner warns about: `low_balance` (the funds run out within 7 days at the current usage), `credit_expiring` (a credit's expiry within 7 days would leave the account without funds), `suspended`, or `null` |
 
 ## Get the wallet summary
 
