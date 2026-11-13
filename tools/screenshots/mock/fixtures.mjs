@@ -1570,7 +1570,7 @@ export function walletSummary() {
       id: launchPromo.id, type: launchPromo.type, description: launchPromo.description,
       remaining: launchPromo.remaining_amount, expires_at: launchPromo.expires_at,
     },
-    credits_granted: launchPromo.original_amount, amount_due: 0, welcome_credit_claimable: false,
+    credits_granted: launchPromo.original_amount, amount_due: 0, welcome_credit: null,
     suspended_at: null, removal_at: null, suspends_at: null, alert: null,
   }
 }
@@ -1580,7 +1580,7 @@ export function trialWalletSummary() {
   return {
     balance: 0, credits_total: 0, available_balance: 0, out_of_funds: true, daily_spend: 0,
     runs_out_at: null, runs_out_credit: null, next_expiry: null, credits_granted: 0, amount_due: 0,
-    welcome_credit_claimable: true, suspended_at: null, removal_at: null, suspends_at: null, alert: null,
+    welcome_credit: { amount: 25, days: 14 }, suspended_at: null, removal_at: null, suspends_at: null, alert: null,
   }
 }
 
