@@ -525,13 +525,13 @@ A page shorter than `page_size` is the last one. A wrong `year`, `type` or `chan
 GET /wallet/charges
 ```
 
-Returns what the account's usage was charged each day of a range, by resource type. This is the data behind the **Charges** chart on the dashboard's **Billing** page. Only what credits and the balance paid counts; the [Usage](#get-month-to-date-usage) endpoint has the metered cost of each resource instead.
+Returns what the account's usage was charged each day of a range, by resource type. This is the data behind the **Charges** chart on the dashboard's **Billing** page. Only usage that was paid counts, by credits, the balance, or an invoice from before credits, not usage that was waived; the [Usage](#get-month-to-date-usage) endpoint has the metered cost of each resource instead.
 
 **Access:** the account **owner** only, as for [`GET /wallet`](#get-the-wallet).
 
 | Query parameter | Description |
 | --- | --- |
-| `range` | `30` for the last 30 days, today included (default), or `month` for every day of this month |
+| `range` | `30` for the last 30 days, today included (default), `90` for the last 90 days, or `month` for every day of this month |
 
 ```bash
 curl "https://cloider.com/api/wallet/charges?range=30" \
@@ -555,7 +555,7 @@ curl "https://cloider.com/api/wallet/charges?range=30" \
 | `days` | Every day of the range, oldest first, a day with nothing at `0`: what `clusters`, `databases`, `apps`, `buckets` and `registries` were charged, the `total`, and `to_come`, what is still expected that day at the current spending (the rest of today, all of a day to come) |
 | `totals` | The range's totals by resource type, without what is to come |
 
-A `range` other than `30` or `month` gets `400` with `Range is 30 or month`.
+A `range` other than `30`, `90` or `month` gets `400` with `Range is 30, 90 or month`.
 
 ## List bills
 

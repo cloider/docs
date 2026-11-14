@@ -1624,10 +1624,11 @@ export function charges(range) {
     })
     days = [...monthCharges.map(d => ({ ...d, to_come: 0 })), ...ahead]
   } else {
-    const earlier = 30 - monthCharges.length
+    const span = range == '90' ? 90 : 30
+    const earlier = span - monthCharges.length
     days = [
       ...Array.from({ length: Math.max(0, earlier) }, (_, i) => ({ ...before(monthCharges.length + earlier - 1 - i, i), to_come: 0 })),
-      ...monthCharges.slice(-30).map(d => ({ ...d, to_come: 0 })),
+      ...monthCharges.slice(-span).map(d => ({ ...d, to_come: 0 })),
     ]
   }
   days.find(d => d.date == todayDate).to_come = restOfToday
