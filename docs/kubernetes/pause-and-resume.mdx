@@ -269,7 +269,7 @@ The token needs the **Read & Write** permission. See [API tokens](/account/api-t
 | **Resume** is disabled | The cluster is still `Pausing`. Wait until it is `Paused` |
 | `kubectl` times out, the terminal and kubeconfig are unavailable | The cluster is paused. Resume it |
 | `This cluster is paused. Resume it to run a command!` (HTTP 409) | `cloider cluster exec` was run against a paused cluster. Resume it first |
-| `Your account is suspended because its credit ran out. Top up to continue.` or `Your account has no credit left. Top up to continue.` (HTTP 402) | Resuming needs funds in the account. [Add funds](/account/billing#add-funds). A cluster the suspension paused is resumed for you once the account is active again |
+| `Your account is suspended because its credit ran out. Add funds on the billing page to continue.` or `Your account has no credit left. Add funds on the billing page to continue.` (HTTP 402) | Resuming needs funds in the account. [Add funds](/account/billing#add-funds). A cluster the suspension paused is resumed for you once the account is active again |
 | `You have read-only access to this account, ...` (HTTP 403) | Your role in the account is read-only. Ask an owner or admin |
 | `This API token is read only!` (HTTP 403) | Use a **Read & Write** token. The CLI exits with code `5` |
 | A pod lost files after resuming | The files were in the container filesystem or an `emptyDir`. Store data that must survive on a [PersistentVolumeClaim](/kubernetes/persistent-volumes) |
