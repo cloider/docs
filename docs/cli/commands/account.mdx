@@ -78,7 +78,9 @@ cloider wallet
 Available:        $99.80, balance and credits
 Account balance:  $87.30
 Credits:          $12.50, $12.50 expires in 22 days
-Lasts:            about 32 days at $3.10 a day
+Spending:         $3.10 a day
+Auto top-up:      $25.00 when the available balance falls below $10.00
+Last auto top-up: $25.00, 2026-11-18 03:59 (2d ago)
 
 November so far
 Charged so far:  $23.40, $7.50 to credits, $15.90 to the balance
@@ -91,9 +93,11 @@ Launch promo     Promo            Active   $12.50   $20.00   expires in 22 days
 Welcome credit   Welcome credit   Used     $0.00    $25.00   used up
 ```
 
-When something needs doing, a notice comes first, followed by a link to **Add funds** in the dashboard, for example *At the current usage, the account is suspended in about 6 days, around 2026-11-14, with compute paused, unless you add funds.* Instead of **Lasts**, the summary can show **Payment due** with the amount the account owes, or **Spending** when it spends nothing right now. While a new account hasn't claimed its welcome credit, the output ends with a link to claim it in the dashboard.
+When something needs doing, a notice comes first, followed by a link to **Add funds** in the dashboard, for example *At the current usage, the account is suspended in about 6 days, around 2026-11-14, with compute paused, unless you add funds.* The summary shows **Lasts**, such as *about 32 days at $3.10 a day*, when the funds can run out. It shows **Spending** instead while [auto top-up](/account/billing#auto-top-up) works, or when the account spends nothing right now, and **Payment due** with the amount the account owes.
 
-The CLI can't add funds or claim the welcome credit, both are done in the dashboard. `-o json` prints the API's answer, see [Get the wallet](/api/endpoints/account#get-the-wallet):
+**Auto top-up** shows its rule, or why it isn't working, such as *retrying after a declined charge* with the bank's reason and the next try. While it's off, it reads *off, set it up on the dashboard's Billing page*, and after a failure turned it off, when and why. While a new account hasn't got its welcome credit, the output ends with a link to add a card in the dashboard to get it.
+
+The CLI can't add funds, save cards or change auto top-up, these are done in the dashboard. `-o json` prints the API's answer, see [Get the wallet](/api/endpoints/account#get-the-wallet):
 
 ```bash
 # When the funds run out, or null when the account spends nothing
@@ -120,10 +124,13 @@ cloider wallet payments --year 2026
 ```
 
 ```text title="Output"
-DATE               TYPE     AMOUNT     DESCRIPTION                        CHANNEL
-2026-11-02 10:14   Top-up   +$100.00   Bank transfer of Nov 1, ref 4471   Recorded by support
-2026-10-20 16:40   Top-up   +$40.00    -                                  Recorded by support
+DATE               TYPE            AMOUNT     DESCRIPTION                        PAID WITH
+2026-11-18 03:59   Top-up (auto)   +$25.00    -                                  Visa •••• 4242
+2026-11-09 14:22   Top-up          +$50.00    -                                  Visa •••• 4242
+2026-11-02 10:14   Top-up          +$100.00   Bank transfer of Nov 1, ref 4471   Recorded by support
 ```
+
+**PAID WITH** is the card a payment was made with, or *Recorded by support*. Auto top-ups read *Top-up (auto)*.
 
 A refund shows as a negative amount, such as `-$40.00`. Any other `--type` fails with exit code `2` and `--type is top_up or refund`. `-o json` prints every payment as the API returns it, see [List payments](/api/endpoints/account#list-payments). MCP tool: `list_payments`.
 

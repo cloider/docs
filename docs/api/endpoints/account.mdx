@@ -343,8 +343,12 @@ curl https://cloider.com/api/wallet \
   "welcome_credit": null,
   "suspended_at": null,
   "removal_at": null,
+  "resume_amount": null,
   "suspends_at": null,
   "alert": null,
+  "auto_top_up_state": "working",
+  "auto_top_up_stopped": null,
+  "has_card": true,
   "this_month": {
     "usage": 23.4,
     "from_credits": 7.5,
@@ -380,17 +384,39 @@ curl https://cloider.com/api/wallet \
       "status": "used"
     }
   ],
-  "payments_by_year": [{"year": 2026, "count": 2}]
+  "payments_by_year": [{"year": 2026, "count": 3}],
+  "default_payment_method_id": 12,
+  "auto_top_up": {
+    "threshold": 10,
+    "amount": 25,
+    "state": "working",
+    "last": {"amount": 25, "created_at": "2026-11-18T03:59:00Z"},
+    "retry": null
+  }
 }
 ```
 
-The response is the [wallet summary](#the-wallet-summary) with three more fields:
+The response is the [wallet summary](#the-wallet-summary) with these more fields:
 
 | Field | Description |
 | --- | --- |
 | `this_month` | This month so far, as its invoice will read. See below |
 | `credits` | Every credit the account has had, active ones first, then the newest first |
 | `payments_by_year` | How many payments (top-ups and refunds) the account had each year, the latest year first |
+| `default_payment_method_id` | The id of the default card, which [auto top-up](/account/billing#auto-top-up) charges, or `null` without a card |
+| `auto_top_up` | Auto top-up's settings and state, or `null` while it's off. See below |
+
+`auto_top_up` has these fields:
+
+| Field | Description |
+| --- | --- |
+| `threshold` | It tops up when the available balance falls below this amount |
+| `amount` | What it adds each time, more when that wouldn't bring the balance back above `threshold` |
+| `state` | `working`, `retrying` (the last top-up was declined and is tried again), `held` (3 top-ups in the last 24 hours), `stuck` (a top-up is taking longer than usual) or `outpaced` (3 top-ups a day don't cover `daily_spend`) |
+| `last` | The latest auto top-up's `amount` and `created_at`, or `null` before the first |
+| `retry` | While `retrying`: the decline's `message`, the next try's time `at`, and `try` of `tries`, the last one turning it off. Otherwise `null` |
+
+Adding funds, saving cards and turning auto top-up on or off are done in the dashboard only, see [Billing](/account/billing#add-funds). API tokens can't make payments.
 
 `this_month` has these fields:
 
@@ -431,16 +457,20 @@ The summary is the part of the wallet every member may see. [`GET /whoami`](#get
 | `available_balance` | `balance` plus `credits_total`: what the dashboard shows as the **Balance** |
 | `out_of_funds` | `true` when the account has no funds left: it is suspended, or will be as soon as it is charged again |
 | `daily_spend` | What the account spends a day at its current usage |
-| `runs_out_at` | When the funds run out at `daily_spend`, credits paying first. `null` when the account spends nothing, has no funds left, or it can't be estimated |
+| `runs_out_at` | When the funds run out at `daily_spend`, credits paying first. `null` when the account spends nothing, has no funds left, auto top-up is working, or it can't be estimated |
 | `runs_out_credit` | The credit whose expiry ends the funds, when that comes before the money runs out, or `null`. It has the `id`, `type`, `description`, `remaining` amount and `expires_at` of the credit |
 | `next_expiry` | The active credit that expires first, with the same fields, or `null` |
 | `credits_granted` | What the active credits were worth when given, to show what is left of them |
 | `amount_due` | What is left to pay on the latest invoice, or `0` |
-| `welcome_credit` | Until a new account claims its welcome credit in the dashboard, what it gives: its `amount` and how many `days` it lasts from the claim. `null` once claimed, or when there is no welcome credit |
+| `welcome_credit` | Until a new account gets its welcome credit by adding its first card, what it gives: its `amount`, how many `days` it lasts, and `card_used`, `true` when a card the account added or paid with already got the welcome credit on another account and so didn't bring it. `null` once the account has it, or when there is no welcome credit |
 | `suspended_at` | When the account was suspended, or `null` |
 | `removal_at` | While the account is suspended, when its resources are removed unless funds are added, or `null` |
+| `resume_amount` | While the account is suspended, the amount the dashboard's **Add funds** offers: what makes it active again plus about a day of its spending, in whole dollars and at least `10`. Usually `null` otherwise |
 | `suspends_at` | When the `alert`'s suspension happens: the expiring credit's expiry date, or the estimate at the current usage. `null` without an alert |
 | `alert` | What the dashboard's banner warns about: `low_balance` (the funds run out within 7 days at the current usage), `credit_expiring` (a credit's expiry within 7 days would leave the account without funds), `suspended`, or `null` |
+| `auto_top_up_state` | Auto top-up's state, as `auto_top_up.state` on [`GET /wallet`](#get-the-wallet), or `null` while it's off |
+| `auto_top_up_stopped` | For 30 days after a failure turned auto top-up off: its `reason` (`declined`, `failing`, `unverified`, `canceled` or `review`), the decline's `message` and when (`at`). `null` otherwise, also when you turned it off yourself |
+| `has_card` | `true` when the account has a default card |
 
 ## Get the wallet summary
 
@@ -472,8 +502,12 @@ curl https://cloider.com/api/wallet/summary \
   "welcome_credit": null,
   "suspended_at": null,
   "removal_at": null,
+  "resume_amount": null,
   "suspends_at": "2026-11-14T06:00:00Z",
-  "alert": "low_balance"
+  "alert": "low_balance",
+  "auto_top_up_state": null,
+  "auto_top_up_stopped": null,
+  "has_card": false
 }
 ```
 
@@ -502,8 +536,9 @@ curl "https://cloider.com/api/wallet/payments?year=2026" \
 
 ```json title="Response"
 [
-  {"id": 77, "type": "top_up", "channel": "manual", "auto": false, "amount": 100, "description": "Bank transfer of Nov 1, ref 4471", "created_at": "2026-11-02T10:14:00Z"},
-  {"id": 61, "type": "top_up", "channel": "manual", "auto": false, "amount": 40, "description": "", "created_at": "2026-10-20T16:40:00Z"}
+  {"id": 93, "type": "top_up", "channel": "card", "auto": true, "amount": 25, "description": "", "card": {"brand": "visa", "last4": "4242"}, "created_at": "2026-11-18T03:59:00Z"},
+  {"id": 84, "type": "top_up", "channel": "card", "auto": false, "amount": 50, "description": "", "card": {"brand": "visa", "last4": "4242"}, "created_at": "2026-11-09T14:22:00Z"},
+  {"id": 77, "type": "top_up", "channel": "manual", "auto": false, "amount": 100, "description": "Bank transfer of Nov 1, ref 4471", "card": null, "created_at": "2026-11-02T10:14:00Z"}
 ]
 ```
 
@@ -512,7 +547,8 @@ curl "https://cloider.com/api/wallet/payments?year=2026" \
 | `id` | The payment's id |
 | `type` | `top_up` or `refund` |
 | `channel` | `manual` for a payment support recorded, `card` for a card payment |
-| `auto` | `true` for an automatic top-up |
+| `auto` | `true` for an [auto top-up](/account/billing#auto-top-up) |
+| `card` | For a card payment, the card's `brand` (lowercase, such as `visa` or `mastercard`) and `last4` digits. `null` otherwise |
 | `amount` | The amount in US dollars, below zero for a refund |
 | `description` | A note about the payment, or empty |
 | `created_at` | When the payment was recorded |
