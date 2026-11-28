@@ -794,6 +794,14 @@ export const actions = {
       await h.dialog()
     },
   },
+  'account/auto-top-up.webp': {
+    async run(page, h) {
+      await page.getByRole('button', { name: 'Turn on' }).click()
+      await h.dialog()
+      // the terms come from the preview a moment after the dialog opens
+      await page.getByText('We\'ll charge your default card').waitFor()
+    },
+  },
   'account/usage-resource.webp': {
     async run(page, h) {
       await page.getByRole('tab', { name: 'production' }).click()

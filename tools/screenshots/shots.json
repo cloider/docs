@@ -369,7 +369,7 @@
     {
       "file": "account/billing.webp",
       "route": "/dashboard/billing",
-      "state": "Billing page: the balance, this month so far, the daily charges chart, credits and the invoices",
+      "state": "Billing page: the balance, this month so far, the daily charges chart, credits, payment methods with the default Visa card and auto top-up off, and the invoices",
       "actions": ""
     },
     {
