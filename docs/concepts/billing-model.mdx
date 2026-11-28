@@ -21,7 +21,8 @@ Current prices are on [cloider.com/#pricing](https://cloider.com/#pricing), from
 | **Storage** | Cluster volumes, buckets and registry projects pay per GiB per month |
 | **Databases** | A flat monthly price per plan, prorated; only storage while paused |
 | **Free** | Domains, DNS, bucket requests and traffic, registry pushes and pulls |
-| **Welcome credit** | $25 for a 14-day trial, which starts when you claim it in the dashboard |
+| **Welcome credit** | $25 for a 14-day trial, which starts when you add the account's first card. Adding it doesn't charge it |
+| **Adding funds** | By card on the Billing page, or automatically with auto top-up |
 | **No funds left** | Clusters, databases and apps pause. After 14 days without a top-up, resources are removed |
 | **Invoices** | One per month for the month before, with a statement of the account balance, visible to the account Owner only |
 
@@ -90,7 +91,11 @@ A credit is an amount Cloider gives the account: the welcome credit, a promotion
 
 ### The welcome credit
 
-A new account gets a 14-day trial with $25 of credit, as advertised on [cloider.com](https://cloider.com). The Owner claims it from a prompt in the dashboard, **Start trial**, and the 14 days start then. Until it is claimed, creating a resource fails with `Claim your $25 welcome credit from the dashboard to start your trial.` Usage during the trial is metered and paid exactly like any other usage, so the **Usage** page shows real costs. See [Create an account](/get-started/create-an-account#the-welcome-credit).
+A new account gets a 14-day trial with $25 of credit, as advertised on [cloider.com](https://cloider.com). It comes when the Owner adds the account's first card, and the 14 days start then. Adding the card doesn't charge it. Each card brings the welcome credit once: a card that already got it on another account doesn't bring it again. Until then, creating a resource fails with `Add a card in the dashboard to get your $25 welcome credit.` A card is needed only for the welcome credit, and adding funds works without it. Usage during the trial is metered and paid exactly like any other usage, so the **Usage** page shows real costs. See [Create an account](/get-started/create-an-account#the-welcome-credit).
+
+### Adding funds and auto top-up
+
+The Owner adds funds by card on the **Billing** page, from $10 to $1,000 at a time, and they are available as soon as the payment goes through. With **auto top-up** on, Cloider charges the default card when the available balance falls below a threshold you choose, at most 3 times a day, so the account doesn't run out. See [Add funds](/account/billing#add-funds) and [Auto top-up](/account/billing#auto-top-up).
 
 ### When funds run out
 
@@ -207,7 +212,7 @@ Every resource in an account is paid from that account's funds, whoever created 
 <FAQ items={[
   {q: 'How does Cloider pricing work?', a: 'Cloider is pay as you go from prepaid funds. It measures what each resource uses (compute, storage, load balancers, database plan time), prices it at monthly rates prorated to the second, and pays for it from the account\'s credits and balance as it is used. A monthly invoice records what each month cost.'},
   {q: 'Is Cloider prepaid or postpaid?', a: 'Prepaid. Usage is paid from the account\'s credits first, then its balance, which the account Owner tops up with Add funds on the Billing page. When the funds run out, clusters, databases and apps pause until funds are added.'},
-  {q: 'Does Cloider have a free trial?', a: 'Yes. A new account gets a 14-day trial with $25 of credit, which starts when the account Owner claims it from the dashboard.'},
+  {q: 'Does Cloider have a free trial?', a: 'Yes. A new account gets a 14-day trial with $25 of credit, which starts when the account Owner adds a card. Adding the card doesn\'t charge it, and each card brings the credit once.'},
   {q: 'What is a compute unit?', a: 'One vCPU, or the memory the CPU to memory ratio pairs with one vCPU, whichever a workload uses more of. Apps and Kubernetes clusters are billed per compute unit per month.'},
   {q: 'Does Cloider bill for requested or used CPU?', a: 'Both count: each running container is billed for the larger of its resource request and its actual use, for CPU and memory separately.'},
   {q: 'How much does a paused Kubernetes cluster cost?', a: 'A paused cluster is not billed for compute. Its persistent volumes stay and are still billed per GiB.'},

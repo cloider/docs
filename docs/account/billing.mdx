@@ -15,7 +15,8 @@ Cloider is prepaid: your usage is paid from the account's funds as it happens, f
 | **Where** | Dashboard, **Billing** (in the sidebar for the Owner only). Every member sees the balance in the sidebar |
 | **Who** | The account Owner. Admins and Restricted members see the balance and any warning, not the Billing page |
 | **Funds** | The account balance plus active credits. Credits are spent first, the one that expires soonest first |
-| **Adding funds** | **Add funds** on the Billing page. Support adds them for you until card payments are available |
+| **Adding funds** | **Add funds** on the Billing page, by card, from $10 to $1,000 at a time |
+| **Auto top-up** | Optional. Charges your default card when the available balance falls below an amount you choose |
 | **When funds run out** | Clusters, databases and apps pause. After 14 days without a top-up, resources are removed |
 | **Invoices** | One per month for the month before, with what paid for it and a statement of the account balance |
 | **Tools** | Dashboard, `cloider wallet`, `cloider billing`, `GET /api/wallet`, `GET /api/billing`, the `get_wallet` and `get_billing` MCP tools |
@@ -31,14 +32,14 @@ Open **Billing** in the sidebar. From top to bottom, the page shows:
 - **Charges**: what was charged each day, by resource type, for **This month**, the **Last 30 days** or the **Last 90 days**.
 - **If your balance runs out**: the three steps described in [What happens when your funds run out?](#what-happens-when-your-funds-run-out).
 - **Credits**: every credit the account has had, with what is left of it and when it expires.
-- **Payment methods**: card payments, coming soon.
+- **Payment methods**: your saved cards, the default one marked **Default**, and **Auto top-up** under them.
 - **Invoices** and **Payments** tabs, with a year filter and **Export CSV**.
 
 <Screenshot
   src="/img/screenshots/account/billing.webp"
   url="/dashboard/billing"
-  alt="The Billing page with the Balance card, this month's charges and forecast, the daily Charges chart, the Credits card and the Invoices tab"
-  caption="The Billing page: funds, this month, daily charges, credits and invoices."
+  alt="The Billing page with the Balance card, this month's charges and forecast, the daily Charges chart, the Credits card, the Payment methods card with a default Visa card and auto top-up on, and the Invoices tab"
+  caption="The Billing page: funds, this month, daily charges, credits, cards with auto top-up, and invoices."
 />
 
 The sidebar of every page also shows the account's **Balance**, to every member: the funds, what is left of the credits, and one line such as *Spending $3.10 a day*, *Lasts about 32 days* or *Suspends in about 6 days*. For the Owner it links to **View billing**, or shows **Add funds** when funds are low or gone.
@@ -143,17 +144,21 @@ The CLI behind the MCP server must be logged in as the Owner.
 
 ## Add funds
 
-Only the Owner adds funds, from the dashboard.
+Only the Owner adds funds, by card, from the dashboard. Each payment is from $10 to $1,000, in US dollars.
 
 <Tabs groupId="interface" queryString>
 <TabItem value="dashboard" label="Dashboard" default>
 
 1. Open **Billing** and click **Add funds**, or click **Add funds** in the sidebar's balance card.
-2. Pick an amount, or type one in **Amount**.
-3. Click **Email support**. Your email app opens a message to support with the account and the amount.
-4. Support replies with how to pay. Once the payment arrives, it is added to the account balance and listed under **Payments**.
+2. Pick an amount ($10, $25, $50, $100 or $250), or type one in **Amount**.
+3. Pick a saved card, or enter a new one. To keep a new card for later payments and auto top-up, tick Stripe's box to save your payment details.
+4. Click **Add $25.00**, named after the amount. If your bank asks you to confirm the payment, follow its steps in the window that opens.
 
-Card payments, and topping up automatically before the balance runs out, are coming soon.
+The funds are added as soon as the payment goes through, the **Balance** card updates, and the payment is listed under **Payments** with its card. Cloider emails the Owner a receipt, *We received your payment of $25.00*.
+
+If the account is suspended, the amount is usually filled in with what makes it active again plus about a day of its spending, rounded up to the dollar and at least $10, so it isn't suspended again within hours.
+
+Card payments are processed by Stripe. Cloider never sees or stores your full card number.
 
 </TabItem>
 <TabItem value="cli" label="CLI">
@@ -180,13 +185,75 @@ The MCP server doesn't add funds. Use the **Dashboard** tab.
 
 A top-up pays what the account owes first, starting with the oldest invoice, and the rest is added to the balance. If the account was suspended, it is active again as soon as its funds are back above $1.
 
+Funds pay for your usage. Unused funds are refunded only when you close your account, minus card processing fees, and credits can't be refunded. See the [Refund Policy](https://cloider.com/refund).
+
+## Save a card
+
+A saved card lets you add funds without typing it again, and is what [auto top-up](#auto-top-up) charges. Saving a card doesn't charge it. The account's first card also brings the [welcome credit](/get-started/create-an-account#the-welcome-credit) when the account can still get it.
+
+1. Open **Billing**. In **Payment methods**, click **Add card**.
+2. Enter the card. When the account already has a card, **Make it the default card** is ticked; untick it to keep the current default.
+3. Click **Add card**. If your bank asks you to confirm the card, follow its steps.
+
+You can also save a card while you [add funds](#add-funds), by ticking Stripe's box to save your payment details.
+
+**Payment methods** lists each card as its brand and last four digits, such as *Visa •••• 4242*, with its expiry date, shown as **Expired** in red once it has passed. The account's first card becomes its **Default**. Adding the same card again replaces the earlier copy.
+
+### Change the default card or remove a card
+
+Click the **⋮** menu next to a card:
+
+- **Make default**: auto top-up charges this card from now on.
+- **Remove**: removes the card from the account. When you remove the default card, another card that hasn't expired becomes the default. Removing the last card turns auto top-up off, and the dialog says so first.
+
+## Auto top-up
+
+Auto top-up adds funds from your default card when your available balance falls below an amount you choose, so your services keep running without you watching the balance. It is off until you turn it on, and needs a saved card.
+
+### Turn on auto top-up
+
+1. Open **Billing**. Under **Payment methods**, in **Auto top-up**, click **Turn on**.
+2. Set **When the balance falls below**, from $5 to $1,000, and **Top up by**, from $10 to $1,000.
+3. Read the terms the dialog shows. They name your default card and say exactly what is charged and when.
+4. Click **Save**. If the available balance is already below the amount you set, the button reads **Save and charge $15.00** and the first top-up is charged straight away.
+
+**Auto top-up** then shows **On**, what it does (*Adds $25.00 from your default card when your available balance falls below $10.00*) and the last top-up. Click **Change** to edit it, or **Turn off** to stop it. Turning it off keeps your cards.
+
+### How much does auto top-up charge?
+
+Auto top-up charges the **Top up by** amount each time the available balance falls below your threshold. If that amount wouldn't bring the balance back above the threshold, for example after a large day of usage, it charges enough to bring it to the threshold plus the amount instead, up to $1,000.
+
+It tops up at most 3 times in 24 hours. If 3 top-ups of your amount a day don't cover your daily spend, the dialog and the Billing page say so, and a larger amount keeps up.
+
+While auto top-up works, the account isn't treated as running out: the dashboard shows the daily spend instead of how long the funds last, and the low balance warnings aren't sent.
+
+### Auto top-up status
+
+| Status | What it means |
+| --- | --- |
+| **On** | It works, and tops up when the balance falls below the threshold |
+| **Retrying** | The last top-up was declined. The Billing page shows the bank's reason and when the next try is |
+| **Held today** | It made 3 top-ups in the last 24 hours. It resumes once the oldest is a day old |
+| **Pending** | A top-up is taking longer than usual |
+| **Falling behind** | 3 top-ups of the amount a day don't cover your daily spend. Raise **Top up by** |
+| **Turned off** | A failure turned it off. The Billing page says why. Turn it back on once the card is fixed |
+| **Off** | You haven't turned it on, or turned it off |
+
+### When a top-up is declined
+
+When the bank declines an auto top-up, Cloider tries again after 1 hour, then 6 hours, then 24 hours. After the first decline it emails the Owner, *Auto top-up couldn't charge your card, we'll try again*. A fourth failure in a row turns auto top-up off.
+
+A decline that only you can fix, such as a lost or expired card, or a payment your bank wants you to confirm, turns auto top-up off at once. Cloider emails the Owner, *Auto top-up is off: your card couldn't be charged*, with the reason. Update the card or [add funds](#add-funds), then turn auto top-up back on.
+
+Changing the default card clears the failures, so the next top-up is tried on the new card.
+
 ## Credits
 
 A credit is an amount Cloider gives the account: the welcome credit of a new account, a promotion, a referral or a compensation. Credits pay for usage before the account balance does, the one that expires soonest first.
 
 | Type | What it is |
 | --- | --- |
-| **Welcome credit** | $25 for a new account's 14-day trial, claimed from the dashboard. See [Create an account](/get-started/create-an-account#the-welcome-credit) |
+| **Welcome credit** | $25 for a new account's 14-day trial, given when the account adds its first card, once per card. See [Create an account](/get-started/create-an-account#the-welcome-credit) |
 | **Promo** | A promotion |
 | **Referral** | A referral reward |
 | **Compensation** | Compensation, for example after an incident |
@@ -232,9 +299,9 @@ Requests that need funds fail with HTTP `402` and one of these messages:
 
 | Message | Cause |
 | --- | --- |
-| `Your account is suspended because its credit ran out. Top up to continue.` | The account is suspended. [Add funds](#add-funds) |
-| `Your account has no credit left. Top up to continue.` | The account has no funds left, and isn't suspended yet. [Add funds](#add-funds) |
-| `Claim your $25 welcome credit from the dashboard to start your trial.` | A new account that hasn't claimed its welcome credit. Click **Start trial** in the dashboard |
+| `Your account is suspended because its credit ran out. Add funds on the billing page to continue.` | The account is suspended. [Add funds](#add-funds) |
+| `Your account has no credit left. Add funds on the billing page to continue.` | The account has no funds left, and isn't suspended yet. [Add funds](#add-funds) |
+| `Add a card in the dashboard to get your $25 welcome credit.` | A new account that hasn't got its welcome credit yet. [Save a card](#save-a-card) |
 
 ## View your invoices
 
@@ -414,7 +481,7 @@ The amount due of an invoice includes earlier months still owed, shown as *Inclu
 
 ## Payments
 
-The **Payments** tab lists the account's top-ups and refunds, the newest first, with their date, amount, description and how they were made (**Recorded by support** for now). Filter by **All**, **Top-ups** or **Refunds**, pick a year, and click **Export CSV** to download them.
+The **Payments** tab lists the account's top-ups and refunds, the newest first, with their date, amount, description and how they were paid: the card, such as *Visa •••• 4242*, or **Recorded by support** for a payment support recorded. Auto top-ups read **Top-up (Auto)**. Filter by **All**, **Top-ups** or **Refunds**, pick a year, and click **Export CSV** to download them.
 
 <Tabs groupId="interface" queryString>
 <TabItem value="dashboard" label="Dashboard" default>
@@ -430,9 +497,10 @@ cloider wallet payments --year 2026
 ```
 
 ```text title="Output"
-DATE               TYPE     AMOUNT     DESCRIPTION                        CHANNEL
-2026-11-02 10:14   Top-up   +$100.00   Bank transfer of Nov 1, ref 4471   Recorded by support
-2026-10-20 16:40   Top-up   +$40.00    -                                  Recorded by support
+DATE               TYPE            AMOUNT     DESCRIPTION                        PAID WITH
+2026-11-18 03:59   Top-up (auto)   +$25.00    -                                  Visa •••• 4242
+2026-11-09 14:22   Top-up          +$50.00    -                                  Visa •••• 4242
+2026-11-02 10:14   Top-up          +$100.00   Bank transfer of Nov 1, ref 4471   Recorded by support
 ```
 
 `--type top_up` or `--type refund` lists only those.
@@ -451,8 +519,9 @@ curl -H "Authorization: Bearer $CLOIDER_TOKEN" "https://cloider.com/api/wallet/p
 
 ```json title="Response"
 [
-  {"id": 77, "type": "top_up", "channel": "manual", "auto": false, "amount": 100, "description": "Bank transfer of Nov 1, ref 4471", "created_at": "2026-11-02T10:14:00Z"},
-  {"id": 61, "type": "top_up", "channel": "manual", "auto": false, "amount": 40, "description": "", "created_at": "2026-10-20T16:40:00Z"}
+  {"id": 93, "type": "top_up", "channel": "card", "auto": true, "amount": 25, "description": "", "card": {"brand": "visa", "last4": "4242"}, "created_at": "2026-11-18T03:59:00Z"},
+  {"id": 84, "type": "top_up", "channel": "card", "auto": false, "amount": 50, "description": "", "card": {"brand": "visa", "last4": "4242"}, "created_at": "2026-11-09T14:22:00Z"},
+  {"id": 77, "type": "top_up", "channel": "manual", "auto": false, "amount": 100, "description": "Bank transfer of Nov 1, ref 4471", "card": null, "created_at": "2026-11-02T10:14:00Z"}
 ]
 ```
 
@@ -478,9 +547,11 @@ List my Cloider top-ups this year.
 | --- | --- |
 | No **Billing** in the sidebar | You aren't the account Owner. Only the Owner sees the Billing page. The sidebar's balance card shows the funds to everyone. |
 | `You don't have access to this account billing page!` or `You don't have access to this account's wallet!` | The request came from an Admin, a Restricted member, or a token that isn't the Owner's. Invoices also need a **Read & Write** token. |
-| `Claim your $25 welcome credit from the dashboard to start your trial.` | A new account hasn't claimed its welcome credit. Click **Start trial** in the prompt at the top of the dashboard. |
-| `Your account has no credit left. Top up to continue.` | The funds are used up. [Add funds](#add-funds). |
-| `Your account is suspended because its credit ran out. Top up to continue.` | The account is suspended. [Add funds](#add-funds), and it is active again once its funds are back above $1. |
+| `Add a card in the dashboard to get your $25 welcome credit.` | A new account hasn't got its welcome credit yet. Click **Add a card** in the prompt at the top of the dashboard, or [save a card](#save-a-card) on Billing. |
+| `Your account has no credit left. Add funds on the billing page to continue.` | The funds are used up. [Add funds](#add-funds). |
+| `Your account is suspended because its credit ran out. Add funds on the billing page to continue.` | The account is suspended. [Add funds](#add-funds), and it is active again once its funds are back above $1. |
+| A card payment is declined | The dialog shows the bank's reason. Try another card, or contact your bank. Nothing is charged for a declined payment. |
+| **Auto top-up** shows **Turned off** | A declined top-up, or a payment your bank wanted you to confirm, turned it off. The Billing page and the email say why. Fix or change the card, then click **Turn on**. See [When a top-up is declined](#when-a-top-up-is-declined). |
 | The balance is below zero | Storage kept being charged while the account was suspended. The next top-up pays it first. |
 | An amount looks wrong | Compare it with the resource's daily figures on [Usage](/account/usage), then open a support request with the type **Billing/Payment/Pricing Question or Issue**. |
 
@@ -492,7 +563,8 @@ List my Cloider top-ups this year.
 - [Pricing](/reference/pricing): current prices and units.
 
 <FAQ items={[
-  {q: 'How do I add funds to my Cloider account?', a: 'Open Billing in the dashboard, click Add funds, pick an amount and click Email support. Support replies with how to pay, and the top-up is added to the account balance once the payment arrives. Card payments are coming soon.'},
+  {q: 'How do I add funds to my Cloider account?', a: 'Open Billing in the dashboard, click Add funds, pick an amount from $10 to $1,000 and pay by card. The funds are added as soon as the payment goes through. Only the account Owner can add funds.'},
+  {q: 'Can Cloider top up my balance automatically?', a: 'Yes. Turn on auto top-up under Payment methods on the Billing page. When your available balance falls below the threshold you choose, your default card is charged the amount you choose, at most 3 times a day. You can change it or turn it off at any time.'},
   {q: 'What happens when my Cloider balance runs out?', a: 'Cloider emails the account Owner 7 days and 1 day before. When the balance and credits are used up, the account is suspended: clusters, databases and apps are paused, while buckets and registries keep working.\n\nAfter 14 days suspended without a top-up, the account\'s clusters, databases, apps, buckets and registry projects are deleted. Adding funds before that makes the account active again and resumes what the suspension paused.'},
   {q: 'Why is my balance negative?', a: 'Storage keeps being charged while an account is suspended: buckets, registry projects and the volumes of paused resources. That can take the balance below zero. The next top-up pays it first.'},
   {q: 'Are credits or the balance used first?', a: 'Credits. Usage is paid from active credits first, the one that expires soonest first, then from the account balance.'},
