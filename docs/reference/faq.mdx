@@ -13,7 +13,7 @@ Short answers to the questions people ask most about Cloider, grouped by topic. 
 <FAQ title="" items={[
   {q: 'What is Cloider?', a: 'Cloider is a pay-as-you-go cloud platform. It runs apps from your source code, serverless Kubernetes clusters, managed PostgreSQL, MySQL, MongoDB and Redis databases, S3 compatible object storage, a private container registry, and domains and DNS, all from one account and one invoice.'},
   {q: 'How do I sign up for Cloider?', a: 'Go to cloider.com, click Login / Register and choose Sign in with Google or Sign in with Github. The first sign in creates your account.'},
-  {q: 'Is there a free trial?', a: 'Yes. New accounts get a 14-day trial with $25 of credit, which starts when the Owner clicks Start trial in the dashboard. The credit pays for any mix of resources, with no limit on how many of each.'},
+  {q: 'Is there a free trial?', a: 'Yes. New accounts get a 14-day trial with $25 of credit, which starts when the Owner adds a card in the dashboard. Adding the card doesn\'t charge it. The credit pays for any mix of resources, with no limit on how many of each.'},
   {q: 'What happens when my trial ends?', a: 'Resources keep running while the account has funds. To keep going after the trial, the account Owner adds funds on the Billing page. When an account has no funds left, it is suspended: clusters, databases and apps are paused, and after 14 days without a top-up its resources are removed. Cloider emails the Owner before each step.'},
   {q: 'Can I invite my team?', a: 'Yes. In Access Control, the Owner or an Admin invites people by email and gives them the Admin or Restricted role. Members keep their own accounts and switch between accounts from the account menu.'},
   {q: 'Can I sign in with an email and password?', a: 'No. Cloider only supports Google and GitHub sign in, and identifies you by that email address.'}
@@ -25,7 +25,7 @@ Read more: [Create an account](/get-started/create-an-account), [Accounts and ro
 
 <FAQ title="" items={[
   {q: 'How does Cloider charge?', a: 'Pay as you go, from prepaid funds. Cloider measures what each resource uses, prices it at monthly rates prorated by the second over a 30 day month, and pays for it from the account\'s credits and then its balance as it is used. A monthly invoice records what the month before cost.'},
-  {q: 'How do I add funds?', a: 'The account Owner opens Billing in the dashboard, clicks Add funds, picks an amount and emails support, who reply with how to pay. Card payments are coming soon.'},
+  {q: 'How do I add funds?', a: 'The account Owner opens Billing in the dashboard, clicks Add funds, picks an amount from $10 to $1,000 and pays by card. The funds are added as soon as the payment goes through. Auto top-up, under Payment methods, adds funds from the default card when the balance runs low.'},
   {q: 'What happens when my balance runs out?', a: 'Cloider emails the Owner 7 days and 1 day before. When the funds run out, the account is suspended: clusters, databases and apps are paused, while buckets and registries keep working. After 14 days without a top-up, its resources are removed. Adding funds before then makes it active again.'},
   {q: 'Where are the current prices?', a: 'On cloider.com/#pricing, from cloider pricing in the CLI, or from GET https://cloider.com/api/pricing, which needs no token.'},
   {q: 'What is a compute unit?', a: 'The unit apps and clusters pay for: one vCPU, or the memory the CPU to memory ratio pairs with one vCPU, whichever a workload uses more of.'},

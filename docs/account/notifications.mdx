@@ -38,11 +38,17 @@ When there is nothing new, the page says *You don't have any new notifications!*
 | *Your Cloider resources will be removed on &lt;date&gt;* | The account Owner | Twice while the account is suspended, before its resources are removed |
 | *Your Cloider resources were removed* | The account Owner | After a suspended account's resources are removed. The account and its balance are kept |
 | *Your Cloider account is active again* | The account Owner | When funds are added to a suspended account and it is active again |
+| *We received your payment of &lt;amount&gt;* | The account Owner | When funds are added by card or recorded by support, with the card it was paid with |
+| *Auto top-up added &lt;amount&gt; to your Cloider account* | The account Owner | After each [auto top-up](/account/billing#auto-top-up) |
+| *A card was added to your Cloider account* | The account Owner | When a card is saved on the account, with its last four digits and expiry. If you didn't add it, contact support |
+| *Auto top-up couldn't charge your card, we'll try again* | The account Owner | After the first declined auto top-up, with the bank's reason and when it is tried again |
+| *Auto top-up is off: your card couldn't be charged* | The account Owner | When a declined top-up turns auto top-up off. A top-up that wasn't confirmed or was cancelled sends *Auto top-up is off: the top-up wasn't confirmed* or *Auto top-up is off: a top-up was cancelled* |
 | *Your Cloider invoice for &lt;month&gt;* | The account Owner | Early each month, for the month before: what the usage came to, what paid for it, and the account balance over the month |
+| *We've updated our Terms and policies* | Every user | When the Terms, Refund Policy or Privacy Policy change, with what changed and when it takes effect |
 | *Invitation to Access a Cloider Account* | The invited email address | When an Owner or Admin invites someone. It names the account and asks the person to sign in with that email address |
 | `Re: [#<request id>]: <subject>` | The account's email address | When the Cloider support team replies to a support request. The email links to the request in the dashboard |
 
-The balance and suspension emails are explained in [What happens when your funds run out?](/account/billing#what-happens-when-your-funds-run-out). Emails from the support team can be answered from the dashboard: see [Support](/account/support).
+The balance, suspension and invoice emails link to **Add funds** on your Billing page, which also lets you add a card when the account has none. When auto top-up is on but isn't keeping the account funded, the warning says why, for example that a top-up was declined and will be tried again. When auto top-up is off, the low balance, credit expiring and suspended emails suggest turning it on, with a link that opens its settings. The balance and suspension emails are explained in [What happens when your funds run out?](/account/billing#what-happens-when-your-funds-run-out). Emails from the support team can be answered from the dashboard: see [Support](/account/support).
 
 :::note[Support replies go to the account's address]
 Replies from the support team are emailed to the account's own address, the Owner's, even when a member opened the request. Members can follow every request of the account on the **Support** page.
@@ -62,7 +68,7 @@ Replies from the support team are emailed to the account's own address, the Owne
 
 <FAQ items={[
   {q: 'Where are notifications in the Cloider dashboard?', a: 'Click the bell icon in the top bar. It opens the Notifications page and shows a count when there is something new.'},
-  {q: 'Which emails does Cloider send?', a: 'Warnings before the account\'s funds run out, the suspension, removal and reactivation notices, the monthly invoice, member invitations, and replies from the support team.'},
+  {q: 'Which emails does Cloider send?', a: 'Warnings before the account\'s funds run out, the suspension, removal and reactivation notices, payment receipts, a notice when a card is added, auto top-up failures, the monthly invoice, updates to the Terms and policies, member invitations, and replies from the support team.'},
   {q: 'When does Cloider warn me that my balance is low?', a: 'By email to the account Owner 7 days and 1 day before the account would be suspended, whether the funds run out at the current usage or a credit\'s expiry leaves the account without funds. The dashboard shows a banner too.'},
   {q: 'Who receives support reply emails?', a: 'The account\'s own email address, which is the Owner\'s, even if a member opened the request. Every member can read the conversation on the Support page.'},
   {q: 'Can I change the email address Cloider sends to?', a: 'No. The account\'s email address is the one its Owner signs in with through Google or GitHub.'}

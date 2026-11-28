@@ -2,18 +2,18 @@
 title: Create a Cloider account
 sidebar_label: Create an account
 sidebar_position: 2
-description: Sign up for Cloider with Google or GitHub, claim the $25 welcome credit for a 14-day trial, and learn what happens when your credit runs out.
+description: Sign up for Cloider with Google or GitHub, add a card to get the $25 welcome credit for a 14-day trial, and learn what happens when your credit runs out.
 keywords: [cloider sign up, create cloider account, cloider free trial, welcome credit, sign in with google, sign in with github, cloider login]
 ---
 
-You create a Cloider account by signing in with your Google or GitHub account on [cloider.com](https://cloider.com). There is no separate Cloider password and no sign up form: the first sign in creates your account. Then you claim a $25 welcome credit for a 14-day trial from the dashboard.
+You create a Cloider account by signing in with your Google or GitHub account on [cloider.com](https://cloider.com). There is no separate Cloider password and no sign up form: the first sign in creates your account. Then you add a card in the dashboard to get a $25 welcome credit for a 14-day trial. Adding the card doesn't charge it.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | **Sign in with** | Google or GitHub (OAuth). Your email address from the provider becomes your Cloider identity |
-| **Trial** | $25 of credit for 14 days, as advertised on [cloider.com](https://cloider.com). The 14 days start when you claim it in the dashboard |
+| **Trial** | $25 of credit for 14 days, as advertised on [cloider.com](https://cloider.com). It comes when you add your first card, and the 14 days start then. Adding the card doesn't charge it |
 | **Limits** | None per product: the credit is the only limit. Use it for any mix of clusters, databases, apps, buckets and registries |
 | **After the trial** | Add funds to keep going. When the account has no funds left, compute pauses, and after 14 days resources are removed |
 | **Session length** | A dashboard session lasts 24 hours, then you sign in again |
@@ -38,15 +38,15 @@ Cloider identifies you by your email address, in lowercase. If your Google accou
 <Screenshot
   src="/img/screenshots/get-started/sign-in.webp"
   url="/"
-  alt="The Login Or Register dialog on cloider.com with the Sign in with Google and Sign in with Github buttons and links to the Terms and Conditions, Privacy Policy and Refund Policy"
+  alt="The Login Or Register dialog on cloider.com with the Sign in with Google and Sign in with Github buttons and links to the Terms, Refund Policy and Privacy Policy"
   caption="Signing in for the first time creates your account."
 />
 
-By signing in you agree to the Terms and Conditions, the Privacy Policy and the Refund Policy linked under the buttons.
+By continuing, you create a Cloider account if you don't have one, and agree to the [Terms](https://cloider.com/terms) and [Refund Policy](https://cloider.com/refund) linked under the buttons. The [Privacy Policy](https://cloider.com/privacy) explains how Cloider uses your data.
 
 ## Verify that your account works
 
-You are signed in when the dashboard opens and your name and picture appear in the top right corner. A prompt at the top of the dashboard offers your welcome credit: *Start your 14-day trial.*
+You are signed in when the dashboard opens and your name and picture appear in the top right corner. A prompt at the top of the dashboard offers your welcome credit: *Start your 14-day trial with $25 of free credit.*
 
 <Screenshot
   src="/img/screenshots/get-started/dashboard.webp"
@@ -84,25 +84,31 @@ You can later be invited to other people's accounts as a member, and you can inv
 
 ## The welcome credit
 
-A new account gets a 14-day trial with **$25 of credit**. You claim it from the prompt at the top of the dashboard, and the 14 days start when you do, so you can sign up first and try Cloider later.
+A new account gets a 14-day trial with **$25 of credit**. It comes when you add the account's first card, and the 14 days start then, so you can sign up first and try Cloider later. Adding the card doesn't charge it.
 
-1. Open the dashboard on your own account. The prompt says *Start your 14-day trial. Get $25 of credit to try clusters, databases, apps, buckets and registries.*
-2. Click **Start trial**. The dashboard confirms *Your trial has started* and the sidebar shows the $25 in your balance.
+1. Open the dashboard on your own account. The prompt says *Start your 14-day trial with $25 of free credit. Add a card to get it, and try clusters, databases, apps, buckets and registries.*
+2. Click **Add a card**. The **Billing** page opens with the **Add a card** dialog.
+3. Enter your card and click **Add card**. If your bank asks you to confirm the card, follow its steps.
+4. The dashboard confirms *Your trial has started* and the sidebar shows the $25 in your balance.
 
 <Screenshot
   src="/img/screenshots/get-started/trial-banner.webp"
   url="/dashboard/apps"
-  alt="The dashboard with the welcome credit prompt at the top, saying Start your 14-day trial, with the Later and Start trial buttons"
-  caption="The welcome credit prompt. The 14 days start when you click Start trial."
+  alt="The dashboard with the welcome credit prompt at the top, saying Start your 14-day trial with $25 of free credit, with the Later and Add a card buttons"
+  caption="The welcome credit prompt. The 14 days start when you add a card."
 />
 
-**Later** hides the prompt until you open the dashboard again. The prompt only appears on your own account, so being invited to someone else's account doesn't start your trial. Each account can claim the welcome credit once, and only in the dashboard.
+Paying by card with [Add funds](/account/billing#add-funds) also brings the welcome credit, when the card is new. **Later** hides the prompt until you open the dashboard again. The prompt only appears on your own account, so being invited to someone else's account doesn't start your trial.
 
-Until the credit is claimed, creating a resource fails with:
+A card is needed only for the welcome credit. Each account gets it once, and each card brings it once: a card that already got the welcome credit on another account doesn't bring it again. The prompt then says so, and offers **Add another card** or **Add funds**.
+
+Until the account has its welcome credit, creating a resource fails with:
 
 ```text
-Claim your $25 welcome credit from the dashboard to start your trial.
+Add a card in the dashboard to get your $25 welcome credit.
 ```
+
+Once a card used before is on the account, or the account has no welcome credit to get, the message is the one for an account without funds: `Your account has no credit left. Add funds on the billing page to continue.`
 
 ### What the trial includes
 
@@ -141,11 +147,12 @@ Your session expired (sessions last 24 hours) or you signed out in another tab. 
 - [Invite your team](/account/access-control) to your account.
 
 <FAQ items={[
-  {q: 'How do I sign up for Cloider?', a: 'Go to cloider.com, click Login / Register and choose Sign in with Google or Sign in with Github. The first sign in creates your Cloider account. Then click Start trial in the dashboard to claim the $25 welcome credit.'},
+  {q: 'How do I sign up for Cloider?', a: 'Go to cloider.com, click Login / Register and choose Sign in with Google or Sign in with Github. The first sign in creates your Cloider account. Then add a card in the dashboard to get the $25 welcome credit. Adding the card doesn\'t charge it.'},
+  {q: 'Do I need a credit card to try Cloider?', a: 'To get the $25 welcome credit, yes: it comes when you add the account\'s first card, and adding the card doesn\'t charge it. Signing up needs no card, and you can add funds without the welcome credit.'},
   {q: 'Can I sign up with an email and password?', a: 'No. Cloider only supports signing in with Google or GitHub. Your email address from that provider identifies you in Cloider.'},
-  {q: 'How long is the Cloider free trial?', a: 'The trial is 14 days with $25 of credit. The 14 days start when you claim the credit in the dashboard, and the trial ends when they are over or the credit is spent, whichever comes first.'},
+  {q: 'How long is the Cloider free trial?', a: 'The trial is 14 days with $25 of credit. The 14 days start when you add your first card in the dashboard, and the trial ends when they are over or the credit is spent, whichever comes first.'},
   {q: 'What are the limits of the free trial?', a: 'Only the $25 of credit. There is no limit on how many clusters, databases, apps, buckets or registry projects you create during the trial.'},
   {q: 'What happens to my resources when the trial ends?', a: 'They keep running while the account has funds. When it has none left, the account is suspended: clusters, databases and apps are paused, while buckets and registries keep working. After 14 days suspended without a top-up, the resources are removed. Adding funds before then makes the account active again.'},
-  {q: 'Who can add funds to an account?', a: 'Only the account Owner, with Add funds on the Billing page. Members see the balance and any warning in the dashboard.'},
+  {q: 'Who can add funds to an account?', a: 'Only the account Owner, by card with Add funds on the Billing page, or automatically with auto top-up. Members see the balance and any warning in the dashboard.'},
   {q: 'Can I use the same Cloider account with Google and GitHub?', a: 'Yes, if both providers give the same email address. Cloider matches users by email address, so both sign ins open the same user and account.'}
 ]} />

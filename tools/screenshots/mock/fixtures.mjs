@@ -1499,13 +1499,29 @@ const launchPromo = {
 }
 export const credits = [launchPromo, welcomeCredit]
 
+// The account's saved card, its default. Auto top-up is off, so the summary keeps
+// how long the funds last, which every page's sidebar shows.
+const visa = { brand: 'visa', last4: '4242' }
+export const paymentMethods = [{ id: 12, ...visa, expiry_month: 8, expiry_year: 2029 }]
+
 // newest first, one top-up in each billed month and one in this one
 export const payments = [
-  { id: 84, type: 'top_up', channel: 'manual', auto: false, amount: 300, description: 'Bank transfer, ref 8812', created_at: ago(14) },
-  { id: 71, type: 'top_up', channel: 'manual', auto: false, amount: 200, description: 'Bank transfer, ref 7730', created_at: ago(47) },
-  { id: 58, type: 'top_up', channel: 'manual', auto: false, amount: 150, description: 'Bank transfer, ref 6405', created_at: ago(77) },
-  { id: 41, type: 'top_up', channel: 'manual', auto: false, amount: 100, description: '', created_at: ago(108) },
+  { id: 84, type: 'top_up', channel: 'card', auto: false, amount: 300, description: '', card: visa, created_at: ago(14) },
+  { id: 71, type: 'top_up', channel: 'card', auto: false, amount: 200, description: '', card: visa, created_at: ago(47) },
+  { id: 58, type: 'top_up', channel: 'manual', auto: false, amount: 150, description: 'Bank transfer, ref 6405', card: null, created_at: ago(77) },
+  { id: 41, type: 'top_up', channel: 'manual', auto: false, amount: 100, description: '', card: null, created_at: ago(108) },
 ]
+
+// GET /wallet/auto-top-up/preview, its terms worded as the api words them
+export function autoTopUpPreview(threshold, amount) {
+  const usd = n => Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
+  return {
+    terms: `We'll charge your default card, Visa •••• 4242, ${usd(amount)} whenever your available balance falls below ${usd(threshold)}. ` +
+      `If ${usd(amount)} wouldn't bring it back above ${usd(threshold)}, we charge enough to bring it to ${usd(threshold + amount)} instead, up to $1000. ` +
+      'At most 3 times a day. Change the default card under Payment Methods. You can turn auto top-up off at any time on the Billing page.',
+    terms_version: '2026-11-21', payment_method_id: 12, charge_now: null, outpaced: false,
+  }
+}
 
 // The bills' statements, oldest first: the welcome credit paid the first $25
 let closing = 0
@@ -1571,16 +1587,19 @@ export function walletSummary() {
       remaining: launchPromo.remaining_amount, expires_at: launchPromo.expires_at,
     },
     credits_granted: launchPromo.original_amount, amount_due: 0, welcome_credit: null,
-    suspended_at: null, removal_at: null, suspends_at: null, alert: null,
+    suspended_at: null, removal_at: null, resume_amount: null, suspends_at: null, alert: null,
+    auto_top_up_state: null, auto_top_up_stopped: null, has_card: true,
   }
 }
 
-// a new account that hasn't claimed its welcome credit yet
+// a new account that hasn't added the card that brings its welcome credit
 export function trialWalletSummary() {
   return {
     balance: 0, credits_total: 0, available_balance: 0, out_of_funds: true, daily_spend: 0,
     runs_out_at: null, runs_out_credit: null, next_expiry: null, credits_granted: 0, amount_due: 0,
-    welcome_credit: { amount: 25, days: 14 }, suspended_at: null, removal_at: null, suspends_at: null, alert: null,
+    welcome_credit: { amount: 25, days: 14, card_used: false }, suspended_at: null, removal_at: null,
+    resume_amount: null, suspends_at: null, alert: null,
+    auto_top_up_state: null, auto_top_up_stopped: null, has_card: false,
   }
 }
 
@@ -1597,6 +1616,8 @@ export function wallet() {
     },
     credits,
     payments_by_year: [{ year: NOW.getUTCFullYear(), count: payments.length }],
+    default_payment_method_id: paymentMethods[0].id,
+    auto_top_up: null,
   }
 }
 

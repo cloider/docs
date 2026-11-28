@@ -18,8 +18,8 @@ This page covers problems that aren't specific to one product: signing in, sessi
 | `This API token is read only!` (403) | A Read token tried to change something | [API tokens](#api-token-errors) |
 | `This endpoint can't be used with an API token!` (403) | Members, tokens, account switching and Git connections need the dashboard | [API tokens](#api-token-errors) |
 | `You have read-only access to this account, ...` | Your role in the account is Restricted | [Roles](#permission-errors) |
-| `Claim your $25 welcome credit from the dashboard to start your trial.` (402) | A new account hasn't claimed its welcome credit | [Funds and suspension](#funds-and-suspension) |
-| `Your account has no credit left. Top up to continue.` (402) | The account's funds are used up | [Funds and suspension](#funds-and-suspension) |
+| `Add a card in the dashboard to get your $25 welcome credit.` (402) | A new account hasn't got its welcome credit yet | [Funds and suspension](#funds-and-suspension) |
+| `Your account has no credit left. Add funds on the billing page to continue.` (402) | The account's funds are used up | [Funds and suspension](#funds-and-suspension) |
 | `Your account is suspended because its credit ran out. ...` (402) | The account is suspended | [Funds and suspension](#funds-and-suspension) |
 | `404 Not Found` | Wrong id, or the resource is in another account | [HTTP errors](#http-errors) |
 | `429 Too Many Requests` | Over the rate limit | [HTTP errors](#http-errors) |
@@ -132,9 +132,9 @@ Creating a cluster, database, bucket, registry project or app, deploying an app,
 
 | Message | Meaning | Fix |
 | --- | --- | --- |
-| `Claim your $25 welcome credit from the dashboard to start your trial.` | A new account hasn't claimed its welcome credit | Click **Start trial** in the prompt at the top of the dashboard |
-| `Your account has no credit left. Top up to continue.` | The account's balance and credits are used up | The Owner [adds funds](/account/billing#add-funds) |
-| `Your account is suspended because its credit ran out. Top up to continue.` | The account is suspended: its clusters, databases and apps are paused | The Owner [adds funds](/account/billing#add-funds). The account is active again once its funds are back above $1 |
+| `Add a card in the dashboard to get your $25 welcome credit.` | A new account hasn't got its welcome credit yet | Click **Add a card** in the prompt at the top of the dashboard |
+| `Your account has no credit left. Add funds on the billing page to continue.` | The account's balance and credits are used up | The Owner [adds funds](/account/billing#add-funds) |
+| `Your account is suspended because its credit ran out. Add funds on the billing page to continue.` | The account is suspended: its clusters, databases and apps are paused | The Owner [adds funds](/account/billing#add-funds). The account is active again once its funds are back above $1 |
 
 Pausing, deleting and reading resources keep working, and so do buckets, the registry, domains and DNS. See [What happens when your funds run out?](/account/billing#what-happens-when-your-funds-run-out) and [Create an account](/get-started/create-an-account#the-welcome-credit).
 

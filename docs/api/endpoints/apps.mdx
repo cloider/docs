@@ -398,7 +398,7 @@ The app is created even when a later part of the request fails. Those failures c
 | `400` | `env_vars.<KEY>` | Per variable messages, see [Variables](#environment-variables-build-variables-and-build-arguments) |
 | `400` | `_` | `Couldn't prepare your app's registry, try again in a moment!`, `Operation failed, Couldn't create the app!` |
 | `400` | `_` | `App created but its first build could not be started!`, with `data` set to `{"hashed_id": "..."}` of the app that was created |
-| `402` | `_` | `Your account has no credit left. Top up to continue.`, `Your account is suspended because its credit ran out. Top up to continue.`, `Claim your $25 welcome credit from the dashboard to start your trial.` |
+| `402` | `_` | `Your account has no credit left. Add funds on the billing page to continue.`, `Your account is suspended because its credit ran out. Add funds on the billing page to continue.`, `Add a card in the dashboard to get your $25 welcome credit.` |
 | `403` | `_` | `This API token is read only!` |
 
 Check a subdomain before you create the app with [`GET /domains/availability`](/api/endpoints/domains#check-whether-a-free-subdomain-is-available).
@@ -439,7 +439,7 @@ The import starts with the status `Fetching`. When the repository can't be read,
 | --- | --- | --- |
 | `400` | `source` | `That repository name is not one we can read.`, `Pick a project to import.`, `Pick a branch to deploy from.` |
 | `400` | `_` | `This GitHub installation is suspended. Re-enable it there to import from it.` (and the same for the other providers) |
-| `402` | `_` | `Your account has no credit left. Top up to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
+| `402` | `_` | `Your account has no credit left. Add funds on the billing page to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
 | `404` | `_` | `This GitHub connection is no longer available, reconnect it!` |
 
 ## Create an app from an image
@@ -495,7 +495,7 @@ image at `digest`.
 | `400` | `tag` | `ghcr.io/acme/api has no tag v1.` |
 | `400` | `username` | `Enter the username this token belongs to.` |
 | `400` | `password` | `Enter the token or password for this login.`, `The registry refused this login, check the username and the token, and that it can pull ghcr.io/acme/api.` |
-| `402` | `_` | `Your account has no credit left. Top up to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
+| `402` | `_` | `Your account has no credit left. Add funds on the billing page to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
 
 ## Change an image app's image or login
 
@@ -609,7 +609,7 @@ curl -X PUT https://cloider.com/api/apps/a8q2w/settings \
 | `400` | `This app is paused. Resume it before deploying a new version!`, `This app is being deleted!` |
 | `400` | `This app is building, wait for that build to finish before changing its settings!` |
 | `400` | `The settings were saved but the app could not be redeployed!` |
-| `402` | `Your account has no credit left. Top up to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
+| `402` | `Your account has no credit left. Add funds on the billing page to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
 
 Field errors come back under the field's name:
 
@@ -988,7 +988,7 @@ curl -X POST https://cloider.com/api/apps/k3v9q/runs -H "Authorization: Bearer $
 | `409` | `A run is still going, wait for it to finish!` |
 | `409` | `This app is paused. Resume it to run it!`, `This app has not been deployed yet!`, `This app is not a cron job, it has no runs!` |
 | `400` | `Couldn't start the run, try again!` |
-| `402` | `Your account has no credit left. Top up to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
+| `402` | `Your account has no credit left. Add funds on the billing page to continue.` and the other [account funds](/api/errors#account-funds-402-general) messages |
 
 ## Run a command with exec
 

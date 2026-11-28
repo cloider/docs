@@ -337,8 +337,8 @@ How a paused cluster is billed is explained in [Billing model](/concepts/billing
 
 | Symptom | Likely cause and fix |
 | --- | --- |
-| `Claim your $25 welcome credit from the dashboard to start your trial.` | A new account hasn't claimed its welcome credit yet. Click **Start trial** at the top of the dashboard. |
-| `Your account has no credit left. Top up to continue.` | The account's funds are used up. The Owner [adds funds](/account/billing#add-funds). |
+| `Add a card in the dashboard to get your $25 welcome credit.` | A new account hasn't got its welcome credit yet. Click **Add a card** at the top of the dashboard. |
+| `Your account has no credit left. Add funds on the billing page to continue.` | The account's funds are used up. The Owner [adds funds](/account/billing#add-funds). |
 | **Kubeconfig** is greyed out in the row menu | The cluster isn't **Ready** yet. Wait for it, or check `cloider cluster status staging`. |
 | `kubectl` answers `Unable to connect to the server` | `kubectl` uses another kubeconfig or context. Check `echo $KUBECONFIG` and `kubectl config current-context`. A paused cluster doesn't answer either. |
 | `cluster staging has no services to route to yet` | The Service wasn't created. Run `kubectl get svc` and apply `hello.yaml` again. |

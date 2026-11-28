@@ -95,7 +95,7 @@ Some things are deliberately left out:
 - **Members and API tokens.** The agent can list members (`list_members`) and tokens (`list_api_tokens`), but inviting members, changing roles and creating or revoking API tokens are dashboard only. The API refuses them from any API token, so an agent can never give itself or anyone else more access.
 - **Interactive commands.** `cloider cluster shell`, `cloider db shell`, `cloider app shell`, `cloider db connect`, `cloider login`, `cloider logout`, `cloider profile`, `cloider update`, `cloider app open`, `cloider app link` and `cloider registry login` need a terminal or a browser, so they have no tool. For one-off commands the agent uses the exec tools instead (`cluster_exec`, `database_exec`, `app_exec`).
 - **Remote access.** The server runs on your computer over stdio. There is no hosted MCP endpoint to add by URL.
-- **Adding funds.** The balance, credits, payments, bills and usage can be read, but funds are added in the [dashboard](/account/billing#add-funds), and so is the welcome credit claimed.
+- **Adding funds.** The balance, credits, payments, bills and usage can be read, but funds are added in the [dashboard](/account/billing#add-funds), by card or with auto top-up, and cards are added there too.
 
 ## Requirements
 

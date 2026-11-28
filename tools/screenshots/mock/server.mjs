@@ -225,6 +225,9 @@ route('GET', '/billing', (req, res) => ok(res, fx.bills))
 route('GET', '/wallet', (req, res) => ok(res, fx.wallet()))
 route('GET', '/wallet/summary', (req, res) => ok(res, sessionVariant(req) == 'trial' ? fx.trialWalletSummary() : fx.walletSummary()))
 route('GET', '/wallet/charges', (req, res, p, q) => ok(res, fx.charges(q.get('range') ?? '30')))
+route('GET', '/wallet/payment-methods', (req, res) => ok(res, sessionVariant(req) == 'trial' ? [] : fx.paymentMethods))
+route('GET', '/wallet/auto-top-up/preview', (req, res, p, q) =>
+  ok(res, fx.autoTopUpPreview(Number(q.get('threshold') ?? 10), Number(q.get('amount') ?? 25))))
 route('GET', '/wallet/payments', (req, res, p, q) => {
   const year = q.get('year'), type = q.get('type')
   const page = Number(q.get('page') ?? 1), size = Number(q.get('page_size') ?? 25)
