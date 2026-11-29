@@ -339,8 +339,8 @@ cloider app update <app> [flags]
 | --- | --- | --- | --- |
 | `--port` | int | | Port the app listens on |
 | `--compute` | string | | How replicas are sized and how many run: `automatic`, `autoscaling` or `fixed` |
-| `--replicas` | int | | How many replicas run with `fixed`, the fewest with the other two, 1 to 20 |
-| `--max-replicas` | int | | The most replicas `automatic` or `autoscaling` runs, up to 20. A new app starts on `automatic`, 2 to 5 replicas |
+| `--replicas` | int | | How many replicas run with `fixed`, the fewest with the other two, 1 to 100 |
+| `--max-replicas` | int | | The most replicas `automatic` or `autoscaling` runs, up to 100. A new app starts on `automatic`, 2 to 5 replicas |
 | `--cpu` | float | | vCPU of each replica with `autoscaling` or `fixed`, up to 2 |
 | `--memory` | int | | MiB of memory of each replica with `autoscaling` or `fixed`, up to 4096 |
 | `--cpu-threshold` | int | `80` | Percent of their CPU the replicas average before `autoscaling` adds one, 10 to 90, `0` for memory alone |

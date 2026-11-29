@@ -339,8 +339,13 @@ its own:
 A run that is over in a few seconds can end before its first reading. It is billed at what the job's last measured run
 used per second, and costs nothing while the job has no measured run yet.
 
-Only runs are billed. The container `cloider app shell` and `cloider app exec` open between runs is free. See
-[pricing](https://cloider.com/#pricing) and [Insights](/apps/insights).
+A cron job pays at least **$0.99 per 30 days** while its schedule is on, from its first deploy until it is paused or
+deleted, charged by the second whatever its runs come to. Each day costs its runs or the minimum for the time its
+schedule was on, whichever is more, and the days billed the minimum appear on the invoice as **Minimum** lines. A
+paused cron job pays nothing.
+
+Beyond that, only runs are billed. The container `cloider app shell` and `cloider app exec` open between runs is free.
+See [pricing](https://cloider.com/#pricing) and [Insights](/apps/insights).
 
 ## Troubleshooting
 

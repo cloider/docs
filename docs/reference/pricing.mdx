@@ -42,7 +42,7 @@ The pricing section of the home page, [cloider.com/#pricing](https://cloider.com
 cloider pricing
 ```
 
-The first table lists `SERVICE`, `UNIT` and `PRICE` for each price kind: the cluster's `compute unit`, `volume per Gi`, `load balancer` and `cpu to memory ratio`, the app's `compute unit`, `cpu to memory ratio` and `minimum per 30 days running`, the bucket's and registry's `storage per Gi`. The second lists every database `PLAN` per engine with its monthly `PRICE`, `CPU`, `RAM`, `STORAGE` and `PAUSED` price. Add `-o json` for the raw answer.
+The first table lists `SERVICE`, `UNIT` and `PRICE` for each price kind: the cluster's `compute unit`, `volume per Gi`, `load balancer` and `cpu to memory ratio`, the app's `compute unit`, `cpu to memory ratio`, `minimum per 30 days running` and `cron job minimum per 30 days scheduled`, the bucket's and registry's `storage per Gi`. The second lists every database `PLAN` per engine with its monthly `PRICE`, `CPU`, `RAM`, `STORAGE` and `PAUSED` price. Add `-o json` for the raw answer.
 
 </TabItem>
 <TabItem value="terraform" label="Terraform">
@@ -118,6 +118,8 @@ Each running container counts the larger of its request and its actual use, for 
 On an invoice, compute appears as **Compute-Hour** lines: compute units times hours.
 
 An app pays at least `app.minimum` per 30 days of running time, $2.99 today, charged by the second. Each day costs its compute or the minimum for the time the app ran, whichever is more, and the days billed the minimum appear on the invoice as **Minimum** lines in running hours.
+
+A cron job pays at least `app.cron_minimum` per 30 days while its schedule is on, $0.99 today, in place of `app.minimum`. Its schedule is on from its first deploy until it is paused or deleted, and its **Minimum** lines count those hours.
 
 ## Storage
 
