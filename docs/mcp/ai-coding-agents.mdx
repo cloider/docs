@@ -2,8 +2,8 @@
 title: Use the Cloider docs with AI coding agents
 sidebar_label: AI coding agents
 sidebar_position: 6
-description: Give AI coding agents the Cloider docs through llms.txt, llms-full.txt and Markdown pages, plus an AGENTS.md and CLAUDE.md snippet that teaches them to deploy with the CLI and MCP.
-keywords: [llms.txt, llms-full.txt, cloider docs markdown, agents.md, claude.md, ai coding agent deploy, cursor rules cloider, copilot instructions, ai friendly docs]
+description: Give AI coding agents the Cloider docs through llms.txt, llms-full.txt and Markdown pages, the deployment strategy they follow, and an AGENTS.md and CLAUDE.md snippet that teaches them to deploy with the CLI and MCP.
+keywords: [llms.txt, llms-full.txt, cloider docs markdown, agents.md, claude.md, ai coding agent deploy, ai agent deployment strategy, app or kubernetes, cursor rules cloider, copilot instructions, ai friendly docs]
 ---
 
 AI coding agents such as Claude Code, Cursor, GitHub Copilot, Codex and Gemini CLI work best when they can read accurate documentation and run real tools. Cloider gives them both: these docs are published in machine readable forms (`llms.txt`, `llms-full.txt` and a Markdown version of every page), and the [MCP server](/mcp/overview) lets them act on your account. This page shows how to point an agent at the docs, gives an `AGENTS.md` / `CLAUDE.md` snippet you can paste into your repositories, and describes agent workflows that work well.
@@ -17,10 +17,13 @@ AI coding agents such as Claude Code, Cursor, GitHub Copilot, Codex and Gemini C
 | **Markdown pages** | Any page URL plus `.md`, such as `https://docs.cloider.com/terraform/get-started.md` | One page, without navigation or scripts, ideal to paste or fetch |
 | **Page buttons** | **Copy page**, **View as Markdown**, **Open in Claude**, **Open in ChatGPT** under each page title | Handing a page to an assistant in one click |
 | **MCP server** | `cloider mcp` | Letting the agent act on your account, see [Setup](/mcp/setup) |
+| **Deployment strategy** | At the top of both llms.txt files, and [on this page](#how-should-an-agent-deploy-to-cloider) | Which product an agent deploys to (bucket website, app or Kubernetes), from git when there is a remote |
 
 ## llms.txt and llms-full.txt
 
 [llms.txt](https://llmstxt.org) is a convention for publishing documentation in a form language models can read: a Markdown file at the root of a site that lists its pages with short descriptions and links.
+
+Both files start with the [deployment strategy for agents](#how-should-an-agent-deploy-to-cloider).
 
 - **`https://docs.cloider.com/llms.txt`** lists every page of these docs, grouped by section, with the page's description and a link to its Markdown version. An agent reads it first, then fetches only the pages it needs.
 - **`https://docs.cloider.com/llms-full.txt`** contains the full text of every page in one file. It is large, so use it with agents and tools that can hold a lot of context, or to build your own index.
@@ -66,6 +69,68 @@ Under the title of every page there are four buttons:
 
 They are the quickest way to ask an assistant a question about one page, such as "how do I rotate this token" while you read [API tokens](/account/api-tokens).
 
+## How should an agent deploy to Cloider?
+
+These are the defaults for agents that deploy with the `cloider` CLI or the [MCP server](/mcp/overview). Both `https://docs.cloider.com/llms.txt` and `https://cloider.com/llms.txt` start with them, so an agent that reads either file follows them. What you ask for always comes first.
+
+Use the simplest model that fits: a [bucket website](/object-storage/static-websites) for a static site, an [app](/apps/overview) for a web service, and a [Kubernetes cluster](/kubernetes/overview) only when the application needs it. Use [managed databases](/databases/overview) for PostgreSQL, MySQL, MongoDB and Redis instead of running them yourself. An agent starts with `cloider whoami` (MCP `whoami`) to confirm the account and that its token can write.
+
+### Static websites go in a bucket
+
+A site that is only HTML, CSS, JavaScript and assets, or a build that outputs them (`dist/`, `build/`, `out/`) and runs no server, goes in a public bucket with [static website hosting](/object-storage/static-websites). It becomes an app only if you ask.
+
+```bash
+cloider bucket create <name> --public --website --wait
+cloider bucket upload <name> ./dist -r
+# single-page apps only: serve index.html for every path
+cloider bucket website <name> on --index index.html --error index.html
+```
+
+The MCP tools are `create_bucket`, `upload_bucket_objects` and `set_bucket_website`. Bucket names are unique across Cloider. To publish a new version, the agent builds and uploads again. A site that renders on the server (Next.js or Nuxt with SSR, for example) is an app.
+
+### Everything else is an app
+
+Web services and APIs are deployed as [apps](/apps/overview) unless you ask for Kubernetes or the application needs something [an app can't do](#when-should-an-agent-use-kubernetes-instead-of-an-app). Cloider builds an app from its `Dockerfile` or with a buildpack, runs 1 to 100 replicas and serves it over HTTPS on a free `cloider.app` address or a custom domain. A task that runs on a schedule is a [cron job app](/apps/cron-jobs) (`cloider app create ... --schedule '<cron>'`).
+
+### An app's first deploy comes from git when there is a remote
+
+Before an app's first deploy, the agent runs `git remote -v`. If the remote is on GitHub, GitLab or Bitbucket, it [deploys from git](/apps/deploy-from-git):
+
+1. It checks that the provider is connected and sees the repository, with `cloider git installations <github|gitlab|bitbucket>` and `cloider git repos <provider>` (MCP `list_git_installations`, `list_git_repositories`).
+2. If it isn't, it runs `cloider git connect <provider>` (MCP `connect_git_provider`), which opens the dashboard in the browser and prints the link. The agent can't finish this itself: it asks you to approve the connection there (on GitHub you choose the repositories Cloider may see, which must include this one), then checks again.
+3. It pushes the commits to deploy. A git app builds the remote branch, not the local folder.
+4. It creates the app from the repository with `cloider app create --git <provider> --repo <owner/repo>`, adding `--branch <branch>` for a branch other than the repository's default (MCP `create_app_from_git`).
+
+Auto deploy is then on, so every push to the branch builds and deploys a new version. On GitLab it needs the Maintainer role on the project, and on Bitbucket admin access to the repository. Without that, Cloider turns auto deploy off and the agent deploys with `cloider deploy --git --app <app>`.
+
+With no remote on these providers, or if you don't want to connect it, the agent [deploys the folder](/apps/deploy-from-your-computer) with `cloider deploy` (MCP `deploy_app` with the folder's absolute path), which links the folder to the app in `.cloider/app.json`.
+
+### When should an agent use Kubernetes instead of an app?
+
+The agent creates a [Kubernetes cluster](/kubernetes/create-a-cluster) (`cloider cluster create <name>`, then `cloider cluster kubeconfig <name> --merge --use`) when you ask for one, or when the application needs:
+
+- **Files on a persistent disk.** An app's filesystem is reset on every restart and deploy. Files the app can keep in a [bucket](/object-storage/overview) or a database don't need Kubernetes.
+- **Several services that call each other privately.** Apps are only reachable over public HTTPS on their domains.
+- **Traffic other than HTTP and HTTPS on one port:** gRPC, raw TCP or UDP (WebRTC media, MQTT, SMTP, game servers), or several ports. A cluster publishes any TCP or UDP port with a [load balancer](/kubernetes/load-balancers). WebSockets work on apps.
+- **A process that doesn't listen on a port**, such as a queue worker. An app has to answer on its port to deploy.
+- **A database or stateful service Cloider doesn't manage** (Elasticsearch, ClickHouse, Cassandra), or a message broker such as Kafka, RabbitMQ or NATS.
+- **More than 2 vCPU or 4096 MB of memory per instance**, or more than one container per instance (sidecars). See the app [limits](/apps/overview#limits).
+- **Kubernetes tooling:** Helm charts, operators, custom resources or existing manifests.
+
+### Existing CI/CD pipelines
+
+If the repository has a pipeline (`.github/workflows/`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml`, `Jenkinsfile`, `.circleci/config.yml`, `.travis.yml`, `azure-pipelines.yml`, `.drone.yml` and the like), the agent asks you whether it should deploy to Cloider. If you agree, it keeps the pipeline's build and test steps and changes only what deploys:
+
+- It installs the CLI in the job with `curl -fsSL https://cloider.com/install.sh | sh`.
+- It asks you to create an [API token](/account/api-tokens) in the dashboard and store it as the secret `CLOIDER_TOKEN`: **Read & Write** to deploy an app or upload a site, **Read** only to fetch a kubeconfig. It never prints or commits the token.
+- After the tests, the job deploys:
+  - A git app: `cloider deploy --git --app <app>`. The agent first turns the app's auto deploy off with `cloider app git <app> --auto-deploy=false` (MCP `update_app_git`), so only commits that pass the pipeline deploy. Auto deploy and the pipeline must not both deploy one app.
+  - An app deployed from a folder: `cloider deploy --app <app>`.
+  - A bucket website: the build, then `cloider bucket upload <bucket> ./dist -r`.
+  - A cluster: `cloider cluster kubeconfig <cluster> --merge --use`, then the pipeline's own `kubectl` or `helm` steps.
+
+Full pipelines are in [CI/CD with GitHub Actions](/guides/ci-cd-with-github-actions) and [CI/CD with GitLab](/guides/ci-cd-with-gitlab).
+
 ## Teach your repository's agents to deploy to Cloider
 
 Most coding agents read an instructions file from the repository: `AGENTS.md` (Codex, Cursor, Gemini CLI, GitHub Copilot and others), `CLAUDE.md` (Claude Code), `.github/copilot-instructions.md` or `.cursor/rules`. Paste the snippet below into the file your agents read, and adjust the names in it (here the app `api`, the database `orders-db` and the cluster `staging`).
@@ -104,6 +169,15 @@ to its URL, for example https://docs.cloider.com/apps/deploy-from-your-computer.
   these resources directly.
 
 ### Rules
+- Host static sites in a Cloider bucket with static website hosting, not as an app,
+  unless I ask otherwise.
+- Deploy everything else as a Cloider app. Use a Kubernetes cluster only when I ask
+  for one or the app needs it (a persistent disk, private calls between services,
+  gRPC or other TCP or UDP ports, a worker with no port).
+- For a new app, if this repository has a GitHub, GitLab or Bitbucket remote, ask me
+  to connect it with `cloider git connect <provider>` and create the app from the
+  repository, so every push deploys it.
+- If this repository has a CI pipeline, ask me before changing it to deploy to Cloider.
 - Ask before anything that deletes data or changes production: deleting
   resources, `database_exec` writes, restores, resizes, DNS changes, making a
   bucket public, or pausing anything.
@@ -146,5 +220,6 @@ Agents that run unattended (scheduled checks, triage bots) have no one to approv
   {q: 'Does Cloider have an llms.txt?', a: 'Yes. https://docs.cloider.com/llms.txt lists every documentation page with a summary and a link to its Markdown version, and https://docs.cloider.com/llms-full.txt has the full text of all pages in one file.'},
   {q: 'How do I get a Cloider docs page as Markdown?', a: 'Add .md to its URL, for example https://docs.cloider.com/terraform/get-started.md, or use the Copy page or View as Markdown button under the page title.'},
   {q: 'What should I put in AGENTS.md or CLAUDE.md for a Cloider project?', a: 'Where the docs are (llms.txt and .md pages), whether to use the MCP server or the CLI, the project\'s app, database and cluster names with the exact commands to deploy, read logs and set variables, and which actions need your approval first. A ready to paste snippet is on this page.'},
+  {q: 'Should an AI agent deploy to a Cloider app, a bucket or a Kubernetes cluster?', a: 'A static website goes in a bucket with static website hosting, everything else is an app, and a Kubernetes cluster is used only when you ask for one or the application needs it: a persistent disk, private calls between services, gRPC or other TCP or UDP ports, a worker with no port, or a database or broker Cloider does not manage. For an app\'s first deploy, an agent that finds a GitHub, GitLab or Bitbucket remote asks you to run cloider git connect and creates the app from the repository, so every push deploys it.'},
   {q: 'Can I ask ChatGPT or Claude about a Cloider docs page?', a: 'Yes. Click Open in Claude or Open in ChatGPT under the page title. It starts a chat that reads the page\'s Markdown version and answers questions about it.'},
 ]} />
