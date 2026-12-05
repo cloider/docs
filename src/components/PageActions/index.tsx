@@ -10,9 +10,9 @@ export default function PageActions(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
 
-  const pageUrl = `${siteConfig.url}${metadata.permalink}`;
-  const mdPath = `${metadata.permalink}.md`;
-  const prompt = `Read ${pageUrl}.md and help me with Cloider. I may ask follow up questions about it.`;
+  // a folder's index page has a trailing slash, its twin is /guides.md, not /guides/.md
+  const mdPath = `${metadata.permalink.replace(/\/$/, '')}.md`;
+  const prompt = `Read ${siteConfig.url}${mdPath} and help me with Cloider. I may ask follow up questions about it.`;
 
   async function copyPage() {
     try {
