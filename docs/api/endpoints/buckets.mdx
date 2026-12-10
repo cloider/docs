@@ -137,7 +137,7 @@ curl https://cloider.com/api/buckets/regions \
 POST /buckets
 ```
 
-Creates a bucket. Unlike clusters and databases, a bucket is created while the request runs, which takes a few seconds, so the answer also tells you whether the name was free.
+Creates a bucket. It usually takes a few seconds, and the request waits up to about 8 seconds for it, so the answer normally tells you whether the name was free and the bucket is ready. A create that takes longer answers with the bucket still `Creating`.
 
 **Access:** Read & Write token.
 
@@ -162,7 +162,7 @@ curl -X POST https://cloider.com/api/buckets \
 {"hashed_id": "k5t1v"}
 ```
 
-Check `GET /buckets/k5t1v/status` once: it is normally `Ready` right away.
+Poll `GET /buckets/k5t1v/status` until it says `Ready` before using the bucket.
 
 ### Errors
 

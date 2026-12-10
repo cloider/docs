@@ -222,7 +222,7 @@ The body fields:
 | `versioning` | boolean | No | Turn versioning on from the start. Defaults to `false` |
 | `website` | boolean | No | Serve the bucket as a [static website](/object-storage/static-websites). Needs `public`. Defaults to `false` |
 
-The bucket is created before the request returns. Read it back with its id:
+The request waits a few seconds for the bucket, and answers while it is still `Creating` if it takes longer, so check its `status` is `Ready` before using it. Read it back with its id:
 
 ```bash
 curl https://cloider.com/api/buckets/b7r2xw \
@@ -386,6 +386,6 @@ See [Troubleshooting](/object-storage/troubleshooting) for errors from S3 tools.
   {q: 'Why is my bucket name already taken?', a: 'Bucket names are shared by every Cloider account, like on Amazon S3. If another account already has a bucket with that name, you can\'t use it. Add a prefix such as your company or project name.'},
   {q: 'Can a bucket name contain dots?', a: 'No. Cloider bucket names allow only lowercase letters, digits and hyphens. A dot would break HTTPS for the bucket\'s own address, https://<bucket>.s3.eu-central-2.cloider.com, because its certificate covers a single label.'},
   {q: 'Can I move a bucket to another region?', a: 'No. A bucket stays in the region it was created in. Today there is one region, eu-central-2 (Europe).'},
-  {q: 'How long does it take to create a bucket?', a: 'A few seconds. The bucket is created before the create request returns, and its status becomes Ready.'},
+  {q: 'How long does it take to create a bucket?', a: 'Usually a few seconds. The create request waits for it that long, and its status becomes Ready. If it takes longer, the request returns while the bucket is still Creating: use --wait with the CLI, or wait for its status to say Ready.'},
   {q: 'Can I create a bucket with the AWS CLI or an S3 SDK?', a: 'No. Buckets are created with Cloider\'s tools: the dashboard, the cloider CLI, Terraform, the REST API or the MCP server. Access keys can read and write objects in buckets but can\'t create or delete buckets.'},
 ]} />
