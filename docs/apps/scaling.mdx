@@ -19,7 +19,7 @@ every tool. A [cron job](/apps/cron-jobs) has no compute configuration: each run
 | **Horizontal autoscaling** (Recommended) | CPU and memory per replica, minimum and maximum replicas, CPU and memory thresholds | Gets exactly the CPU and memory you set | All of its CPU and memory | Added on CPU, memory or both, between the minimum and the maximum |
 | **Fixed resource management** (Simple) | Replicas, CPU and memory per replica | Gets exactly the CPU and memory you set | All of its CPU and memory | Always the number you set |
 
-- **Replicas:** 1 to 100 per app. A new app starts on automatic resource management with 2 to 5 replicas.
+- **Replicas:** 1 to 100 per app. A new app starts on automatic resource management with 1 to 5 replicas.
 - **CPU per replica:** up to 2 vCPU. **Memory per replica:** up to 4096 MB.
 - **Where:** in the **Advanced settings** section of the app's **Settings** tab, and of the form that creates the app.
 - **Managed with:** dashboard, [`cloider app update`](/cli/commands/app#cloider-app-update),
@@ -58,7 +58,7 @@ With **Automatic resource management**, you only choose how many replicas may ru
   billed for what it uses, with the [app minimum](#how-is-a-scaled-app-billed) as the least the app pays.
 - **Horizontally:** another replica is added once the replicas average **80% of their CPU** (0.2 vCPU) or **70% of
   their memory** (350 MB) per replica, up to **Maximum replicas** (5 by default).
-- **Down:** a replica is removed after 5 quieter minutes, never below **Minimum replicas** (2 by default).
+- **Down:** a replica is removed after 5 quieter minutes, never below **Minimum replicas** (1 by default).
 
 Hover **Automatic** next to **Memory** or **CPU** in the dashboard to see the same limits for the app.
 
@@ -221,14 +221,14 @@ It calls the `update_app_settings` tool:
 ## Choose the compute when you create an app
 
 The form that creates an app has the same **Compute configuration** in its **Advanced settings** section, below the
-environment variables. It starts on **Automatic resource management** with 2 to 5 replicas. Change it there, or create
+environment variables. It starts on **Automatic resource management** with 1 to 5 replicas. Change it there, or create
 the app first and change it in **Settings** later.
 
 <Screenshot
   src="/img/screenshots/apps/new-app-compute.webp"
   url="/dashboard/apps/new-app"
-  alt="The Configure your app form for blog with Advanced settings open, showing the Compute configuration with Automatic resource management picked, Minimum replicas 2 and Maximum replicas 5"
-  caption="A new app starts on automatic resource management with 2 to 5 replicas."
+  alt="The Configure your app form for blog with Advanced settings open, showing the Compute configuration with Automatic resource management picked, the warning about running 1 replica, Minimum replicas 1 and Maximum replicas 5"
+  caption="A new app starts on automatic resource management with 1 to 5 replicas."
 />
 
 `cloider deploy`, `cloider app create` and the MCP tools create the app with that default, and the
@@ -373,7 +373,7 @@ management. CPU works differently: a replica that reaches its CPU is slowed down
 - [Settings](/apps/settings): everything else the Settings tab changes.
 
 <FAQ items={[
-  {q: 'Can a Cloider app run more than one instance?', a: 'Yes. An app runs 1 to 100 replicas, identical copies that share its requests. Set a fixed count, or let Cloider add and remove replicas between a minimum and a maximum as the app gets busy. New apps start with 2 to 5 replicas.'},
+  {q: 'Can a Cloider app run more than one instance?', a: 'Yes. An app runs 1 to 100 replicas, identical copies that share its requests. Set a fixed count, or let Cloider add and remove replicas between a minimum and a maximum as the app gets busy. New apps start with 1 to 5 replicas.'},
   {q: 'How does autoscaling work on Cloider?', a: 'With Horizontal autoscaling, a replica is added once the replicas average your CPU threshold (80% by default), your memory threshold (70% by default), or either. With Automatic resource management, a replica is added once they average 0.2 vCPU or 350 MB each. Replicas are removed after 5 quieter minutes, never below the minimum.'},
   {q: 'What is the difference between Horizontal autoscaling and Automatic resource management?', a: 'Horizontal autoscaling gives each replica the CPU and memory you set, bills all of it, and lets you pick the CPU and memory thresholds. Automatic resource management lets each replica use what it needs, up to 0.25 vCPU and 500 MB, and bills what it uses. Either way, a running app pays at least $2.99 per 30 days.'},
   {q: 'How many replicas should my app run?', a: 'At least 2 for anything users depend on, so one replica can restart or move while the other keeps serving. With 1 replica the app is down whenever that replica is.'},
