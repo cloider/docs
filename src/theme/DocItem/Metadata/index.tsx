@@ -37,7 +37,8 @@ export default function MetadataWrapper(props: Props): ReactNode {
     <>
       <Metadata {...props} />
       <Head>
-        <link rel="alternate" type="text/markdown" href={`${url}.md`} />
+        {/* an index page's permalink ends in a slash, its twin is /guides.md, not /guides/.md */}
+        <link rel="alternate" type="text/markdown" href={`${url.replace(/\/$/, '')}.md`} />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
       </Head>
     </>
