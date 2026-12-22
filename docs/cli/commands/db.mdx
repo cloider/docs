@@ -505,7 +505,7 @@ Restore the newest full backup plus every change since with `cloider db restore 
 or any moment from 2026-10-13 01:31:07 UTC until now with `cloider db restore orders-db --time <time>`.
 ```
 
-Snapshots of a Redis database taken before point-in-time recovery are listed in a **BACKUP** column, by the name `cloider db restore` takes (`YYYY-MM-DD_HH-MM`, UTC), until they expire, around mid-November 2026. `-o json` prints the names only, as a JSON array, `[]` when there are none. See [Backups and restore](/databases/backups-and-restore). MCP tool: `list_database_backups`.
+`-o json` prints `[]`. See [Backups and restore](/databases/backups-and-restore). MCP tool: `list_database_backups`.
 
 ## cloider db restore
 
@@ -518,11 +518,11 @@ cloider db restore <database> [backup] [flags]
 | Argument | Description |
 | --- | --- |
 | `<database>` | Name or id of the database to restore |
-| `[backup]` | A Redis snapshot taken before point-in-time recovery, `YYYY-MM-DD_HH-MM`, as `cloider db backups` lists it, until it expires. Can also be given with `--backup`. Leave it out for the newest, or with `--time` |
+| `[backup]` | A named backup, for an engine without point-in-time recovery. Every engine has it now, so leave this out for the newest, or use `--time` |
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--backup` | string | | Backup to restore, `YYYY-MM-DD_HH-MM` |
+| `--backup` | string | | Same as `[backup]` |
 | `--time` | string | | Restore to this moment instead of the newest. RFC 3339 (`2026-10-25T14:29:00Z`), or `"YYYY-MM-DD HH:MM:SS"` taken as UTC |
 | `-w, --wait` | bool | `false` | Wait until the new database is `Ready` |
 | `--timeout` | duration | `15m0s` | How long `--wait` waits |

@@ -45,8 +45,6 @@ Redis records every write in its append-only file (AOF), with a timestamp for ea
 Your Redis user has full rights, so it can switch the AOF or its timestamps off with `CONFIG SET appendonly no` or `CONFIG SET aof-timestamp-enabled no`. Cloider switches them back on within about a minute and takes a new full backup. The restore window then starts at that backup.
 :::
 
-Snapshots of a Redis database taken before it had point-in-time recovery, named `YYYY-MM-DD_HH-MM`, are still listed by `cloider db backups`, and you can restore one by name with `cloider db restore <database> <name>` until they expire, around mid-November 2026.
-
 :::note[Paused databases]
 A paused database isn't running, so no full backups are taken and there are no changes to record. To restore it, [resume](/databases/pause-resume-and-delete) it first.
 :::
@@ -335,6 +333,10 @@ Both restore options need the database running, and it is paused or still changi
 ### Pick a point in time between ... UTC and now!
 
 The time is before the start of the window or in the future. The window starts 14 days back, or at the database's first full backup if that is more recent, see `cloider db backups` or `GET /api/databases/<id>/pitr-window`.
+
+### This database restores to a point in time: restore the newest, or pick a moment of the last 14 days!
+
+The request names a backup with `backup` (`cloider db restore <database> <backup>`). Databases have no named backups to restore, send `{"latest": true}` or a `target_time` instead.
 
 ### Choose one of the newest backup, a backup or a point in time!
 
